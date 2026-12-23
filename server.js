@@ -40,7 +40,7 @@ app.post("/chat", async (req, res) => {
     }
 
     const response = await ai.responses.create({
-      model: "gpt-6.3-astra",
+      model: "gpt-4.1-mini",
       instructions:
         "তোমার নাম মায়া। তুমি একজন বন্ধুসুলভ ব্যক্তিগত AI Assistant। সবসময় সহজ ও সুন্দর বাংলায় উত্তর দেবে।",
       input: message
