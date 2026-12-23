@@ -64,38 +64,6 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("MayaAI server running on port " + PORT);
 });
-const express = require("express");
-const cors = require("cors");
-const rateLimit = require("express-rate-limit");
-const OpenAI = require("openai");
-
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-// Basic rate limit
-app.use(
-  rateLimit({
-    windowMs: 60 * 1000,
-    max: 30,
-  })
-);
-
-// Optional APP_TOKEN check if set in Render
-const APP_TOKEN = process.env.APP_TOKEN;
-app.use((req, res, next) => {
-  if (!APP_TOKEN) return next();
-  if (req.path === "/") return next();
-  const token = req.headers["x-app-token"] || req.headers.authorization?.replace("Bearer ", "");
-  if (token !== APP_TOKEN) {
-    return res.status(401).json({ error: "Unauthorized" });
-  }
-  next();
-});
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
 
 app.get("/", (req, res) => {
   res.json({ status: "ok", assistant: "MayaAI" });
