@@ -2,7 +2,7 @@
 const express = require("express");
 const OpenAI = require("openai");
 const cors = require("cors");
-const rateLimit = require("express-rate-limit");
+const { rateLimit } require("express-rate-limit");
 
 const app = express();
 
